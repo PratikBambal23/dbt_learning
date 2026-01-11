@@ -1,0 +1,1 @@
+SELECT {{multiple(50,10)}} AS result

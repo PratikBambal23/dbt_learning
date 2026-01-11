@@ -1,0 +1,35 @@
+version 2:
+
+models:
+  - name: bronze_customer
+    config:
+        materialized: table
+    data_tests:
+      - not_null:
+          column_name: customer_sk # Added not_null test on customer_sk
+      - unique:
+          column_name: customer_sk # Added unique test on customer_sk
+
+  - name: bronze_sales
+    config:
+        materialized: table
+    columns:
+      - name: gross_amount
+        data_tests:
+          - generic_non_negative
+
+  - name: bronze_product
+    config:
+        materialized: table
+
+  - name: bronze_date
+    config:
+        materialized: table
+    columns:
+      - name: day_name
+        data_tests:
+          - accepted_values:
+                values: ['Sunday', 'Saturday']  # Added accepted_values test on is_weekend
+                config:
+                  severity: warn
+

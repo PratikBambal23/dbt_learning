@@ -1,0 +1,11 @@
+version 2:
+sources:
+  - name: source
+    tables:
+      - name: dim_customer
+      - name: dim_date
+      - name: dim_product
+      - name: dim_store
+      - name: fact_sales
+      - name: fact_returns
+      - name: details  # Created source table 'details' for Snapshots SCD2
